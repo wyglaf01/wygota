@@ -55,7 +55,7 @@ final class Showcase {
         final int generation = a.screenGeneration;
         FrameLayout scene = new FrameLayout(a);
         View frame = NavRail.wrap(a, scene, "home");
-        frame.setBackground(new android.graphics.drawable.ColorDrawable(0xff111111));
+        frame.setBackground(new android.graphics.drawable.ColorDrawable(Theme.backdrop()));
         a.setContentView(frame);
 
         // The highlighted title's picture fills the back of the screen.
@@ -228,12 +228,14 @@ final class Showcase {
         t.setFocusable(true);
         t.setClickable(true);
         t.setBackground(Skin.tile(a, false));
+        Skin.lift(a, t, false);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -1, 1);
         lp.setMargins(a.dp(4), a.dp(3), a.dp(4), a.dp(3));
         row.addView(t, lp);
         t.setOnClickListener(v -> action.run());
         t.setOnFocusChangeListener((v, focused) -> {
             t.setBackground(Skin.tile(a, focused));
+            Skin.lift(a, t, focused);
             t.setTextColor(focused ? Theme.INK : Theme.TEXT);
             t.animate().scaleX(focused ? 1.05f : 1f).scaleY(focused ? 1.05f : 1f).setDuration(120).start();
         });
@@ -272,6 +274,7 @@ final class Showcase {
         t.setClickable(true);
         t.setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4));
         t.setBackground(Skin.tile(a, false));
+        Skin.lift(a, t, false);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(a.dp(112), -2);
         lp.setMargins(a.dp(5), a.dp(4), a.dp(5), a.dp(4));
         strip.addView(t, lp);
@@ -296,6 +299,7 @@ final class Showcase {
         t.addView(label, new LinearLayout.LayoutParams(-1, -2));
         t.setOnFocusChangeListener((v, focused) -> {
             t.setBackground(Skin.tile(a, focused));
+            Skin.lift(a, t, focused);
             t.setScaleX(focused ? 1.06f : 1f);
             t.setScaleY(focused ? 1.06f : 1f);
             if (focused) spot.show(it, series);

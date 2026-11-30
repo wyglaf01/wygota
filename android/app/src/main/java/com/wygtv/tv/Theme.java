@@ -7,13 +7,15 @@ package com.wygtv.tv;
  * Panels and buttons always use the solid (non-glass) style.
  */
 final class Theme {
-    static final String[] KEYS = {"royal", "cyan", "green", "brown", "gold"};
-    static final String[] LABELS = {"Royal blue & bronze (default)", "Teal & bronze", "Emerald & bronze", "Mahogany & bronze", "Black & gold"};
+    static final String[] KEYS = {"royal", "cyan", "green", "brown", "gold", "cobalt_metal"};
+    static final String[] LABELS = {"Royal blue & bronze (default)", "Teal & bronze", "Emerald & bronze", "Mahogany & bronze", "Black & gold", "Blue Theme"};
 
     // The shared trim: Order STROKE, STROKE_FOCUS, ACCENT, HEADER, INK, TILE_A, TILE_B, TILE_STROKE, COPPER
     private static final int[] BRONZE = {0xffA8743A, 0xffF0C080, 0xffE6B070, 0xffD9A060, 0xff1A0F04, 0xffF0C88A, 0xffB0743A, 0xffFFE6BC, 0xffCD7F32};
     private static final int[] GOLD = {0xffB8913A, 0xffF5D488, 0xffEDC66E, 0xffE0B655, 0xff1A1404, 0xffF5D58E, 0xffB8893A, 0xffFFF0C4, 0xffD9A632};
     private static final int[] BRASS = {0xff8A6A3A, 0xffF0C878, 0xffEACB86, 0xffE8B86A, 0xff2A1708, 0xffF0D797, 0xffBA904A, 0xffFFF0C1, 0xffD9822B};
+
+    private static final int[] COBALT_TRIM = {0xff4C79CF, 0xffFFC85C, 0xffFFD78B, 0xffF4F7FF, 0xffFFFFFF, 0xff284FB7, 0xff112C77, 0xffFFC85C, 0xffD7983B};
 
     // Each theme's own colours. Order: BG, PANEL, PANEL_END, FOCUS, TEXT, MUTED, HINT, AIRING
     private static final int[][] BASES = {
@@ -22,8 +24,9 @@ final class Theme {
             {0xff04140C, 0xff0F4A2C, 0xe6062614, 0xff1E7A48, 0xffEEF8F0, 0xffB8D6C2, 0xff82A68E, 0xff145C36}, // emerald
             {0xff160A08, 0xff5A2418, 0xe62A100A, 0xff8E3A26, 0xffF6ECE2, 0xffD9C2B2, 0xffA88E7E, 0xff6E2E1E}, // mahogany
             {0xff0A0A0C, 0xff2A2A31, 0xe6141418, 0xff4C4C58, 0xffF5F1E8, 0xffCFCAC0, 0xff9A968E, 0xff3A3A44}, // black
+            {0xff101F56, 0xff24499D, 0xff142D73, 0xff315DBE, 0xffFFFFFF, 0xffDBE5FF, 0xffB0C3F4, 0xff294C98}, // cobalt metal
     };
-    private static final int[][] TRIMS = {BRONZE, BRONZE, BRONZE, BRONZE, GOLD};
+    private static final int[][] TRIMS = {BRONZE, BRONZE, BRONZE, BRONZE, GOLD, COBALT_TRIM};
 
     /** Used when no theme has been picked in Settings. */
     static final String DEFAULT = "royal";
@@ -54,6 +57,10 @@ final class Theme {
 
     /** Glass effect removed; solid panels are always used. */
     static boolean glass = false;
+
+    static boolean cobaltMetal() { return "cobalt_metal".equals(key); }
+
+    static int backdrop() { return cobaltMetal() ? BG : 0xff111111; }
 
     /** Top and bottom fill of a button, row or panel: always solid. */
     static int[] surface(boolean focused) {

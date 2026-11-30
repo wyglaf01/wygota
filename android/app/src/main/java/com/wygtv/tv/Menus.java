@@ -41,7 +41,7 @@ final class Menus {
         a.mode = "setup";
         a.screenGeneration++;
         FrameLayout scene = new FrameLayout(a);
-        scene.setBackground(new android.graphics.drawable.ColorDrawable(0xff111111));
+        scene.setBackground(new android.graphics.drawable.ColorDrawable(Theme.backdrop()));
         a.setContentView(scene);
         LinearLayout center = new LinearLayout(a);
         center.setOrientation(LinearLayout.VERTICAL);

@@ -192,6 +192,7 @@ final class NavRail {
         v.setFocusable(true);
         v.setClickable(true);
         v.setBackground(itemBg(false, here));
+        if (here) Skin.lift(a, v, false);
         v.setContentDescription(label);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, a.dp(44));
         lp.setMargins(0, a.dp(2), 0, a.dp(2));
@@ -199,6 +200,8 @@ final class NavRail {
         v.setOnClickListener(w -> { if (!here || key.equals("home")) action.run(); else collapseAndReturn(); });
         v.setOnFocusChangeListener((w, focused) -> {
             v.setBackground(itemBg(focused, here));
+            if (focused || here) Skin.lift(a, v, focused);
+            else if (Theme.cobaltMetal()) v.setElevation(0);
             v.setTextColor(focused ? Theme.INK : here ? Theme.ACCENT : Theme.TEXT);
             if (focused) setExpanded(true);
             else rail.post(() -> { if (!rail.hasFocus()) setExpanded(false); });
@@ -304,6 +307,7 @@ final class NavRail {
     }
 
     private GradientDrawable itemBg(boolean focused, boolean here) {
+        if (Theme.cobaltMetal() && (focused || here)) return Skin.button(a, focused);
         if (focused) { GradientDrawable t = Skin.tile(a, true); t.setCornerRadius(a.dp(10)); t.setStroke(a.dp(2), Theme.TILE_STROKE); return t; }
         GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
                 here ? new int[]{Theme.alpha(Theme.FOCUS,0x70), Theme.alpha(Theme.FOCUS,0x40)} : new int[]{0x00000000, 0x00000000});
