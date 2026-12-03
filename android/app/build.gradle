@@ -5,17 +5,18 @@ plugins { id 'com.android.application' }
 
 android {
     namespace 'com.wygtv.tv'
-    compileSdk 35
+    compileSdk 36
 
     defaultConfig {
         applicationId 'com.wygtv.ota'
         minSdk 23
-        targetSdk 28
+        targetSdk 36
         versionCode((System.getenv('WYGOTA_VERSION_CODE') ?: System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int)
         versionName "1.0.${System.getenv('WYGOTA_VERSION_CODE') ?: System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
         manifestPlaceholders = [appLabel: 'WygOTA']
         buildConfigField 'boolean', 'OTA', 'true'
-        buildConfigField 'boolean', 'STORE', 'false'
+        // PLAY_STORE=1 builds the Google Play bundle: Play installs updates, so the in-app updater is off.
+        buildConfigField 'boolean', 'STORE', System.getenv('PLAY_STORE') == '1' ? 'true' : 'false'
         // Unused in OTA mode but kept so shared code compiles cleanly.
         buildConfigField 'String', 'TMDB_API_KEY', "\"\""
         buildConfigField 'String', 'OMDB_API_KEY', "\"\""
@@ -31,6 +32,11 @@ android {
     }
 
     lint { warning 'ExpiredTargetSdkVersion' }
+
+    // Google Play build: drop the self-update permission (Play policy) on top of the main manifest.
+    if (System.getenv('PLAY_STORE') == '1') {
+        sourceSets { release { manifest.srcFile 'src/play/AndroidManifest.xml' } }
+    }
 
     // Permanent signing key. Prefer env (CI secret); fall back to committed keystore so updates match.
     def wygtvKey = System.getenv('WYGTV_KEYSTORE')
