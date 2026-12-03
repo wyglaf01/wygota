@@ -9,6 +9,8 @@ on:
 jobs:
   bundle:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -57,9 +59,20 @@ jobs:
           mkdir -p dist
           cp android/app/build/outputs/bundle/release/app-release.aab "dist/wygota-1.0.${WYGOTA_VERSION_CODE}.aab"
           ls -l dist
+          # Check: Play build must not ask to install packages.
+          if unzip -p dist/*.aab base/manifest/AndroidManifest.xml | strings | grep -q REQUEST_INSTALL_PACKAGES; then echo "REQUEST_INSTALL_PACKAGES still in bundle"; exit 1; fi
 
       - name: Upload bundle artifact
         uses: actions/upload-artifact@v4
         with:
           name: wygota-aab
           path: dist/
+
+      - name: Attach to a private draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          tag_name: play-1.0.${{ env.WYGOTA_VERSION_CODE }}
+          name: WygOTA Play bundle 1.0.${{ env.WYGOTA_VERSION_CODE }}
+          body: Google Play App Bundle for the internal testing track (draft, visible only to repo owners).
+          files: dist/*.aab
