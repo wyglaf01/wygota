@@ -241,8 +241,7 @@ final class PosterDetails {
             a.switchPlaylist(p);
         }
         if (type.equals("series")) {
-            a.episodesBack = reopen;
-            Episodes.show(a, item.optString("series_id"), item.optString("name", "Series"));
+            Menus.alert(a, "Series aren't available in " + Brand.NAME + ".");
             return;
         }
         a.playerReturn = reopen;
