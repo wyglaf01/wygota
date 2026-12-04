@@ -15,6 +15,8 @@ final class Brand {
     /** Where WygOTA updates from: every release publishes wygota.apk and version.json there. */
     static final String OTA_RELEASE = "https://github.com/wyglaf01/WygOTA/releases/latest/download/";
     static final String OTA_APK = "wygota.apk";
+    /** Public privacy policy page, also linked from the Google Play listing. */
+    static final String PRIVACY_URL = "https://wygota-privacy.vercel.app";
 
     private Brand() { }
 }

@@ -806,6 +806,7 @@ final class Menus {
             String version = Updater.installedName(a);
             final String about = Brand.NAME + " " + version + (Brand.OTA ? "  •  antenna TV from HDHomeRun" : " for Android TV");
             row(a, list, "About", about + "  •  made by Wyglaf", () -> aboutDialog(a, about));
+            row(a, list, "Privacy policy", Brand.PRIVACY_URL, () -> privacyPolicy(a));
         }
         int i = Math.max(0, Math.min(focusIndex, list.getChildCount() - 1));
         list.getChildAt(i).requestFocus();
@@ -1193,6 +1194,17 @@ final class Menus {
         t.setTextColor(Theme.MUTED);
         t.setPadding(a.dp(8), a.dp(4), a.dp(8), a.dp(8));
         parent.addView(t, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    /** Privacy policy: opens the web page, or shows its address when the device has no web browser (common on TVs). */
+    private static void privacyPolicy(MainActivity a) {
+        try {
+            a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(Brand.PRIVACY_URL)));
+        } catch (Exception noBrowser) {
+            new Dialogs.Builder(a).setTitle(Brand.NAME + " privacy policy")
+                .setMessage(Brand.NAME + " has no account, ads or tracking, and keeps your tuners, channels and settings on this device.\n\nRead the full policy on a phone or computer at:\n" + Brand.PRIVACY_URL)
+                .setPositiveButton("OK", null).show();
+        }
     }
 
     /** About: the version, and Wyglaf (who makes WygTV) with his avatar. */
