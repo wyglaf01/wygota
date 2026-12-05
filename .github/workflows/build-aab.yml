@@ -61,8 +61,10 @@ jobs:
           ls -l dist
           # Check: Play build must not ask to install packages.
           if unzip -p dist/*.aab base/manifest/AndroidManifest.xml | strings | grep -q REQUEST_INSTALL_PACKAGES; then echo "REQUEST_INSTALL_PACKAGES still in bundle"; exit 1; fi
-          # Check: the R8 mapping file and native debug symbols are inside the bundle (clears Play's two warnings).
-          unzip -l dist/*.aab | grep -E "proguard.map|\.so\.sym|nativedebugsymbols|debugsymbols" || { echo "mapping or native symbols missing from bundle"; exit 1; }
+          # Check: the R8 mapping file is inside the bundle (Play's deobfuscation warning).
+          unzip -l dist/*.aab | grep -q "com.android.tools.build.obfuscation/proguard.map" || { echo "R8 mapping file missing from bundle"; exit 1; }
+          # Native symbols only appear if the FFmpeg libraries ship with symbol tables; the current ones are fully stripped.
+          unzip -l dist/*.aab | grep -q "com.android.tools.build.debugsymbols" && echo "native debug symbols included" || echo "::notice::no native debug symbols (FFmpeg libraries are shipped stripped)"
 
       - name: Upload bundle artifact
         uses: actions/upload-artifact@v4
