@@ -242,7 +242,7 @@ final class PosterDetails {
         }
         if (type.equals("series")) {
             a.episodesBack = reopen;
-            /* episodes removed */;
+            Episodes.show(a, item.optString("series_id"), item.optString("name", "Series"));
             return;
         }
         a.playerReturn = reopen;
