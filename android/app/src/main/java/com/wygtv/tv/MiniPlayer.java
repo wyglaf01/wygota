@@ -195,14 +195,14 @@ final class MiniPlayer {
         if (!active()) return;
         boolean playing = player.getPlayWhenReady();
         java.util.List<String> items = new java.util.ArrayList<>(java.util.Arrays.asList("Full screen", playing ? "Pause" : "Play", "Move to the next corner"));
-        if (Pip.supported(a)) items.add("Picture-in-picture (keeps playing outside " + Brand.NAME + ")");
+        
         items.add("Close the mini player");
         new Dialogs.Builder(a).setTitle(title == null ? "Mini player" : title).setItems(items.toArray(new String[0]), (d, w) -> {
             String pick = items.get(w);
             if (pick.equals("Full screen")) expand(a);
             else if (pick.equals("Pause") || pick.equals("Play")) { if (playing) player.pause(); else player.play(); refreshLabel(); }
             else if (pick.startsWith("Move")) move(a);
-            else if (pick.startsWith("Picture")) Pip.enter(a);
+            
             else close(a);
         }).show();
     }
