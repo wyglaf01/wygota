@@ -23,7 +23,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: platform-tools
+          packages: platform-tools ndk;27.2.12479018
 
       - name: Decode signing keystore
         env:
@@ -61,6 +61,8 @@ jobs:
           ls -l dist
           # Check: Play build must not ask to install packages.
           if unzip -p dist/*.aab base/manifest/AndroidManifest.xml | strings | grep -q REQUEST_INSTALL_PACKAGES; then echo "REQUEST_INSTALL_PACKAGES still in bundle"; exit 1; fi
+          # Check: the R8 mapping file and native debug symbols are inside the bundle (clears Play's two warnings).
+          unzip -l dist/*.aab | grep -E "proguard.map|\.so\.sym|nativedebugsymbols|debugsymbols" || { echo "mapping or native symbols missing from bundle"; exit 1; }
 
       - name: Upload bundle artifact
         uses: actions/upload-artifact@v4

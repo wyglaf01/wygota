@@ -38,6 +38,9 @@ android {
         sourceSets { release { manifest.srcFile 'src/play/AndroidManifest.xml' } }
     }
 
+    // NDK is only used to pull debug symbols out of the FFmpeg decoder libraries for the Play bundle.
+    ndkVersion '27.2.12479018'
+
     // Permanent signing key. Prefer env (CI secret); fall back to committed keystore so updates match.
     def wygtvKey = System.getenv('WYGTV_KEYSTORE')
     def keyFile = (wygtvKey && file(wygtvKey).exists()) ? file(wygtvKey) : file('wygota.p12')
@@ -53,6 +56,19 @@ android {
         buildTypes {
             debug { signingConfig signingConfigs.wygtv }
             release { signingConfig signingConfigs.wygtv }
+        }
+    }
+
+    // Google Play build only: shrink with R8 (Play gets the mapping file inside the bundle) and pack the
+    // native libraries' symbol tables, so Play's crash reports show readable stack traces.
+    if (System.getenv('PLAY_STORE') == '1') {
+        buildTypes {
+            release {
+                minifyEnabled true
+                shrinkResources true
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+                ndk { debugSymbolLevel 'SYMBOL_TABLE' }
+            }
         }
     }
 
