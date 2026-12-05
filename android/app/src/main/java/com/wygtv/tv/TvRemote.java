@@ -98,7 +98,7 @@ final class TvRemote {
 
     /** The player menu's window choices: the in-app mini player, and picture-in-picture where the device has it. */
     private String[] windowItems() {
-        return Pip.supported(a) ? new String[]{"▣  Mini player (keep watching while you browse)", "⧉  Picture-in-picture (keep watching outside " + Brand.NAME + ")"}
+        return new String[]{"▣  Mini player (keep watching while you browse)"}
                 : new String[]{"▣  Mini player (keep watching while you browse)"};
     }
 
@@ -112,7 +112,7 @@ final class TvRemote {
     /** True (and done) when a player-menu pick was a window choice. */
     private boolean windowPick(String pick) {
         if (pick.startsWith("▣")) { MiniPlayer.shrink(a); return true; }
-        if (pick.startsWith("⧉")) { if (!Pip.enter(a)) toast("Picture-in-picture isn't available on this device."); return true; }
+        /* PiP removed */
         return false;
     }
 
@@ -198,7 +198,7 @@ final class TvRemote {
         banner.addView(bannerNext);
         TextView hints = text(isLive()
                 ? "▲ / CH± change channel    ▼ controls    0-9 channel number    OK resume / favorites / groups    INFO channel info    GUIDE TV guide    MENU options / subtitles    BACK exit"
-                : "series".equals(type) && Episodes.next(a) != null ? "◀▶ seek    ▶❚❚ play / pause    MENU next episode / options / subtitles    BACK exit"
+                : "series".equals(type)  ? "◀▶ seek    ▶❚❚ play / pause    MENU next episode / options / subtitles    BACK exit"
                 : "◀▶ seek    ▶❚❚ play / pause    MENU options / subtitles    BACK exit", 14, Theme.MUTED, false);
         hints.setPadding(0, a.dp(8), 0, 0);
         banner.addView(hints);
@@ -219,13 +219,13 @@ final class TvRemote {
         frame.addView(upNext, lp);
         upNextDismissed = false;
         endedSeconds = -1;
-        if ("series".equals(type) && Episodes.next(a) != null) ui.postDelayed(upNextTick, 1000);
+        if ("series".equals(type) ) ui.postDelayed(upNextTick, 1000);
     }
 
     /** Once a second while an episode plays: shows the Up next card in its last 40 seconds, and counts down at the end. */
     private void upNextTick() {
         if (view == null || a.player == null || upNext == null) return;
-        String label = Episodes.nextLabel(a);
+        String label = null;
         if (label == null) return;
         long dur = a.player.getDuration(), pos = a.player.getCurrentPosition();
         boolean ended = a.player.getPlaybackState() == Player.STATE_ENDED;
@@ -234,7 +234,7 @@ final class TvRemote {
         else if (!upNextDismissed) {
             if (ended) {
                 if (endedSeconds < 0) endedSeconds = AUTO_NEXT_SECONDS;
-                if (endedSeconds == 0) { Episodes.playNext(a); return; }
+                if (endedSeconds == 0) { /* episodes removed */; return; }
                 upNext.setText("Up next   " + label + "\nStarting in " + endedSeconds-- + "…   OK play now   BACK cancel");
             } else upNext.setText("Up next   " + label + "\nOK play next episode   BACK hide");
             upNext.setVisibility(View.VISIBLE);
@@ -352,7 +352,7 @@ final class TvRemote {
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
                 if (controls) return false;
-                if (upNextShowing()) { if (down && e.getRepeatCount() == 0) Episodes.playNext(a); return true; }
+                if (upNextShowing()) { if (down && e.getRepeatCount() == 0) /* episodes removed */; return true; }
                 if (!typed.isEmpty()) { if (down) { ui.removeCallbacks(commitNumber); commitNumber(); } return true; }
                 if (!isLive()) return false; // movies and episodes: OK shows the playback controls
                 if (down && e.getRepeatCount() == 0) channelOptions();
@@ -394,8 +394,8 @@ final class TvRemote {
                 return true;
             case KeyEvent.KEYCODE_MEDIA_NEXT:
                 if (!isLive()) {
-                    boolean hasNext = Episodes.next(a) != null;
-                    if (down && hasNext && e.getRepeatCount() == 0) Episodes.playNext(a);
+                    boolean hasNext = false;
+                    if (down && hasNext && e.getRepeatCount() == 0) /* episodes removed */;
                     return hasNext;
                 }
                 if (down) zap(1);
@@ -611,7 +611,7 @@ final class TvRemote {
                 if (!series) listItem.put("container_extension", ext);
             } catch (Exception ignored) { }
             boolean mine = !listId.isEmpty() && a.inMyList(listType, listId);
-            String next = series ? Episodes.nextLabel(a) : null;
+            String next = series ? null : null;
             String[] items = {mine ? "Remove from My List" : "Add to My List", subtitlesItem(), "Exit player"};
             if (next != null) items = new String[]{"▶  Play next episode   " + next, items[0], items[1], items[2]};
             final int shift = next != null ? 1 : 0;
@@ -620,7 +620,7 @@ final class TvRemote {
                     .setItems(join(windows, base), (d, picked) -> {
                         if (picked < windows.length) { windowPick(windows[picked]); return; }
                         int which = picked - windows.length;
-                        if (shift == 1 && which == 0) { Episodes.playNext(a); return; }
+                        if (shift == 1 && which == 0) { /* episodes removed */; return; }
                         int w = which - shift;
                         if (w == 0) { if (!listId.isEmpty()) toast(a.toggleMyList(listType, listItem) ? "Added to My List" : "Removed from My List"); }
                         else if (w == 1) { if (a.subs != null) a.subs.choose(); }
