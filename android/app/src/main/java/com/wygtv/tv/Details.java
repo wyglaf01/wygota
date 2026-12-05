@@ -96,7 +96,7 @@ final class Details {
         col.addView(buttons, blp);
         String progress = series ? Watch.summary(Watch.load(a, id)) : "";
         TextView play = action(a, buttons, series ? (progress.isEmpty() ? "☰  Episodes" : "▶  Episodes  •  " + progress) : "▶  Play", () -> {
-            if (series) { a.episodesBack = reopen; Episodes.show(a, id, name); return; }
+            if (series) { /* episodes removed */ return; }
             a.playerReturn = reopen;
             a.zapList = list;
             a.play("vod", id, ext, name);
