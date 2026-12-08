@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hammered-copper plate edged with round rivets (NOW PLAYING frame). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><corners android:radius="8dp"/><solid android:color="@color/radio_copper_dark"/></shape></item>
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape><corners android:radius="7dp"/><gradient android:angle="315" android:startColor="@color/radio_copper_light" android:centerColor="@color/radio_copper" android:endColor="@color/radio_copper_dark"/></shape></item>
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape><corners android:radius="7dp"/><gradient android:type="radial" android:gradientRadius="160dp" android:startColor="#22FFE0B0" android:endColor="#00000000"/></shape></item>
+    <item android:left="16dp" android:top="16dp" android:right="16dp" android:bottom="16dp">
+        <shape><corners android:radius="4dp"/><solid android:color="@color/radio_brass_dark"/></shape></item>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="top|left" android:top="3dp" android:left="3dp" android:width="12dp" android:height="12dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="top|center_horizontal" android:top="3dp" android:width="12dp" android:height="12dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="top|right" android:top="3dp" android:right="3dp" android:width="12dp" android:height="12dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="bottom|left" android:bottom="3dp" android:left="3dp" android:width="12dp" android:height="12dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="bottom|center_horizontal" android:bottom="3dp" android:width="12dp" android:height="12dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="bottom|right" android:bottom="3dp" android:right="3dp" android:width="12dp" android:height="12dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="left|center_vertical" android:left="3dp" android:width="12dp" android:height="12dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="right|center_vertical" android:right="3dp" android:width="12dp" android:height="12dp"/>
+</layer-list>

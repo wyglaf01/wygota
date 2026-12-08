@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="radio_now_playing">NOW PLAYING</string>
+    <string name="radio_signal">SIGNAL</string>
+    <string name="radio_dial">Tuning dial. Press OK to open the TV guide.</string>
+    <string name="radio_dial_hint">OK  ·  TV GUIDE</string>
+    <string name="radio_controls">WygOTA Controls</string>
+    <string name="radio_btn_setup">WygOTA Setup</string>
+    <string name="radio_btn_scan">Channel Scan</string>
+    <string name="radio_btn_location">Location Settings</string>
+    <string name="radio_btn_font">Font Size</string>
+    <string name="radio_btn_rows">TV Guide Rows</string>
+    <string name="radio_btn_save">Save Setup</string>
+    <string name="radio_ctl_scan">Scan Channels</string>
+    <string name="radio_ctl_channels">Channel List</string>
+    <string name="radio_ctl_settings">Settings</string>
+    <string name="radio_ctl_info">Info</string>
+    <string name="radio_ctl_exit">Exit</string>
+</resources>

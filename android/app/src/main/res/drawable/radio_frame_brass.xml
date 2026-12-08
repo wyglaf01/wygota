@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aged brass frame with a bevel and a recessed dark centre. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><corners android:radius="10dp"/><solid android:color="@color/radio_brass_dark"/></shape></item>
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape><corners android:radius="9dp"/><gradient android:angle="315" android:startColor="@color/radio_brass_highlight" android:centerColor="@color/radio_brass_aged" android:endColor="@color/radio_brass_shadow"/></shape></item>
+    <item android:left="8dp" android:top="8dp" android:right="8dp" android:bottom="8dp">
+        <shape><corners android:radius="6dp"/><solid android:color="@color/radio_brass_dark"/></shape></item>
+    <item android:left="10dp" android:top="10dp" android:right="10dp" android:bottom="10dp">
+        <shape><corners android:radius="5dp"/><gradient android:angle="90" android:startColor="@color/radio_walnut_deep" android:endColor="#2A1C0E"/></shape></item>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="top|left" android:left="2dp" android:top="2dp" android:width="10dp" android:height="10dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="top|right" android:right="2dp" android:top="2dp" android:width="10dp" android:height="10dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="bottom|left" android:left="2dp" android:bottom="2dp" android:width="10dp" android:height="10dp"/>
+    <item android:drawable="@drawable/radio_rivet" android:gravity="bottom|right" android:right="2dp" android:bottom="2dp" android:width="10dp" android:height="10dp"/>
+</layer-list>

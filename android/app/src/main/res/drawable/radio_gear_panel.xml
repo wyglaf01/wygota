@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recessed panel behind the gears and menu buttons. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/radio_frame_brass"/>
+    <item android:left="10dp" android:top="10dp" android:right="10dp" android:bottom="10dp">
+        <shape><corners android:radius="5dp"/><gradient android:type="radial" android:gradientRadius="220dp" android:startColor="#3A2A12" android:endColor="#120A04"/></shape></item>
+</layer-list>

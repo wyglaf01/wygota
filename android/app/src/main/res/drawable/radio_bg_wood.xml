@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark walnut console body: grain gradient + vector grain streaks + a soft vignette. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><gradient android:angle="90" android:startColor="@color/radio_walnut_deep" android:centerColor="@color/radio_walnut_mid" android:endColor="@color/radio_walnut_dark"/></shape></item>
+    <item><shape><gradient android:angle="0" android:startColor="#30000000" android:centerColor="#10FFD8A0" android:endColor="#30000000"/></shape></item>
+    <item android:drawable="@drawable/radio_wood_grain"/>
+    <item><shape><gradient android:type="radial" android:gradientRadius="900dp" android:startColor="#00000000" android:centerColor="#00000000" android:endColor="#AA000000"/></shape></item>
+</layer-list>

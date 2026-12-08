@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TV theme overlay for the radio console: large leanback-sized type, phosphor accents, visible focus.
+         RadioSetup applies it with a ContextThemeWrapper on top of the app theme. -->
+    <style name="ThemeOverlay.WygOTA.Radio" parent="">
+        <item name="android:textColor">@color/radio_phosphor</item>
+        <item name="android:textColorPrimary">@color/radio_phosphor</item>
+        <item name="android:textColorSecondary">@color/radio_phosphor_soft</item>
+        <item name="android:colorAccent">@color/radio_phosphor</item>
+        <item name="android:colorControlActivated">@color/radio_phosphor</item>
+        <item name="android:colorControlHighlight">@color/radio_phosphor_haze</item>
+        <item name="android:textViewStyle">@style/Widget.WygOTA.Radio.Text</item>
+        <item name="android:windowBackground">@color/radio_walnut_dark</item>
+    </style>
+
+    <!-- A full theme with the same overlay, should the console ever get its own Activity. -->
+    <style name="Theme.WygOTA.Radio" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:textColor">@color/radio_phosphor</item>
+        <item name="android:colorAccent">@color/radio_phosphor</item>
+        <item name="android:textViewStyle">@style/Widget.WygOTA.Radio.Text</item>
+        <item name="android:windowBackground">@color/radio_walnut_dark</item>
+    </style>
+
+    <style name="Widget.WygOTA.Radio.Text" parent="@android:style/Widget.TextView">
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textColor">@color/radio_phosphor</item>
+    </style>
+
+    <!-- Green glowing text on the CRT. -->
+    <style name="Widget.WygOTA.Radio.Crt" parent="Widget.WygOTA.Radio.Text">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/radio_phosphor</item>
+        <item name="android:shadowColor">@color/radio_phosphor_glow</item>
+        <item name="android:shadowRadius">10</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">0</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- Small engraved-plate labels (gauges, knobs). -->
+    <style name="Widget.WygOTA.Radio.Engraved" parent="Widget.WygOTA.Radio.Text">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.14</item>
+        <item name="android:textColor">@color/radio_engrave</item>
+        <item name="android:shadowColor">#CC000000</item>
+        <item name="android:shadowDx">1</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <!-- Right-column menu buttons: green text on dark recessed plates, brass rim, green glow on focus. -->
+    <style name="Widget.WygOTA.Radio.MenuButton" parent="Widget.WygOTA.Radio.Crt">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginTop">4dp</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">@drawable/radio_btn_menu</item>
+        <item name="android:textColor">@color/radio_menu_text</item>
+    </style>
+
+    <!-- One bottom-row control: brass knob or toggle with an engraved label underneath. -->
+    <style name="Widget.WygOTA.Radio.Control" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:background">@drawable/radio_control_plate</item>
+        <item name="android:layout_marginLeft">6dp</item>
+        <item name="android:layout_marginRight">6dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+</resources>

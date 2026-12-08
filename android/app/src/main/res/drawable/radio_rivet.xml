@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Domed copper rivet head -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="12dp" android:height="12dp"
+    android:viewportWidth="12" android:viewportHeight="12">
+    <path android:pathData="M0.40,6.00a5.60,5.60 0 1,0 11.20,0a5.60,5.60 0 1,0 -11.20,0Z" android:fillColor="#3A2412"/>
+    <path android:pathData="M1.40,6.00a4.60,4.60 0 1,0 9.20,0a4.60,4.60 0 1,0 -9.20,0Z" android:fillColor="#B87333"/>
+    <path android:pathData="M2.40,5.40a3.20,3.20 0 1,0 6.40,0a3.20,3.20 0 1,0 -6.40,0Z" android:fillColor="#D89A5E"/>
+    <path android:pathData="M3.60,4.50a1.20,1.20 0 1,0 2.40,0a1.20,1.20 0 1,0 -2.40,0Z" android:fillColor="#F6D9A8" android:fillAlpha="0.9"/>
+</vector>

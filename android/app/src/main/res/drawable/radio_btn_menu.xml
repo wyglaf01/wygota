@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu button: dark glass plate with a brass rim; focused = green glow rim and lit glass. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item><shape><corners android:radius="6dp"/><solid android:color="@color/radio_phosphor"/></shape></item>
+            <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp"><shape><corners android:radius="4dp"/><solid android:color="#1E6B12"/></shape></item>
+        </layer-list>
+    </item>
+    <item android:state_focused="true">
+        <layer-list>
+            <item><shape><corners android:radius="8dp"/><solid android:color="@color/radio_phosphor_glow"/></shape></item>
+            <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp"><shape><corners android:radius="6dp"/><solid android:color="@color/radio_phosphor"/></shape></item>
+            <item android:left="5dp" android:top="5dp" android:right="5dp" android:bottom="5dp"><shape><corners android:radius="4dp"/><gradient android:angle="90" android:startColor="#0C3A0A" android:centerColor="#17601A" android:endColor="#0C3A0A"/></shape></item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item><shape><corners android:radius="6dp"/><gradient android:angle="315" android:startColor="@color/radio_brass_light" android:endColor="@color/radio_brass_shadow"/></shape></item>
+            <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp"><shape><corners android:radius="4dp"/><gradient android:angle="90" android:startColor="#020A02" android:centerColor="#06200A" android:endColor="#020A02"/></shape></item>
+        </layer-list>
+    </item>
+</selector>
