@@ -31,23 +31,33 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Decode signing keystore
+      - name: Decode or create signing keystore
         env:
           WYGTV_KEYSTORE_B64: ${{ secrets.WYGTV_KEYSTORE }}
           WYGTV_KEY_PASSWORD: ${{ secrets.WYGTV_KEY_PASSWORD }}
         run: |
+          KEYSTORE="$RUNNER_TEMP/wygota.p12"
+          PASS="${WYGTV_KEY_PASSWORD:-wygota-signing-key}"
           if [ -n "$WYGTV_KEYSTORE_B64" ]; then
             echo "Input length: $(echo -n "$WYGTV_KEYSTORE_B64" | wc -c)"
-            echo "$WYGTV_KEYSTORE_B64" | tr -d '[:space:]' | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$RUNNER_TEMP/wygota.p12" || true
-            if [ -s "$RUNNER_TEMP/wygota.p12" ]; then
-              echo "WYGTV_KEYSTORE=$RUNNER_TEMP/wygota.p12" >> $GITHUB_ENV
-              echo "WYGTV_KEY_PASSWORD=$WYGTV_KEY_PASSWORD" >> $GITHUB_ENV
-              echo "Keystore decoded ($(wc -c < "$RUNNER_TEMP/wygota.p12") bytes)"
+            echo "$WYGTV_KEYSTORE_B64" | tr -d '[:space:]' | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$KEYSTORE" || true
+            if [ -s "$KEYSTORE" ]; then
+              echo "WYGTV_KEYSTORE=$KEYSTORE" >> $GITHUB_ENV
+              echo "WYGTV_KEY_PASSWORD=$PASS" >> $GITHUB_ENV
+              echo "Keystore decoded ($(wc -c < "$KEYSTORE") bytes)"
             else
-              echo "Decode failed or empty; falling back to debug"
+              echo "Decode failed; creating new keystore"
             fi
-          else
-            echo "No keystore secret; building with debug key"
+          fi
+          if [ ! -s "$KEYSTORE" ]; then
+            echo "No keystore secret or decode failed; generating temporary keystore for this build"
+            keytool -genkeypair -v -keystore "$KEYSTORE" -storetype PKCS12 \
+              -alias wygtv -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" \
+              -dname "CN=WygOTA, OU=Wyglaf, O=Wyglaf, L=Houston, ST=Texas, C=US"
+            echo "WYGTV_KEYSTORE=$KEYSTORE" >> $GITHUB_ENV
+            echo "WYGTV_KEY_PASSWORD=$PASS" >> $GITHUB_ENV
+            echo "Generated keystore ($(wc -c < "$KEYSTORE") bytes)"
           fi
 
       - name: Create Gradle wrapper
@@ -61,13 +71,8 @@ jobs:
         env:
           WYGOTA_VERSION_CODE: ${{ github.run_number }}
         run: |
-          if [ -n "$WYGTV_KEYSTORE" ]; then
-            ./gradlew assembleRelease --stacktrace
-            cp app/build/outputs/apk/release/app-release.apk ../dist-src.apk
-          else
-            ./gradlew assembleDebug --stacktrace
-            cp app/build/outputs/apk/debug/app-debug.apk ../dist-src.apk
-          fi
+          ./gradlew assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk ../dist-src.apk
 
       - name: Package APK
         run: |
