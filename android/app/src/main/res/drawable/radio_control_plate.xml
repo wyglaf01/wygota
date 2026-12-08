@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bottom-row control plate; a green halo shows which knob/toggle has D-pad focus. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <layer-list>
+            <item><shape><corners android:radius="12dp"/><solid android:color="#2239FF14"/><stroke android:width="3dp" android:color="@color/radio_phosphor"/></shape></item>
+        </layer-list>
+    </item>
+    <item android:state_pressed="true"><shape><corners android:radius="12dp"/><solid android:color="#4439FF14"/></shape></item>
+    <item><shape><corners android:radius="12dp"/><solid android:color="#00000000"/></shape></item>
+</selector>

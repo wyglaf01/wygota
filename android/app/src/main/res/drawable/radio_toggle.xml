@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brass toggle switch (bottom-row Exit) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp" android:height="100dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M10,30 L90,30 L90,70 L10,70 Z" android:fillColor="#7C6A2E"/>
+    <path android:pathData="M14,34 L86,34 L86,66 L14,66 Z" android:fillColor="#2B1A10"/>
+    <path android:pathData="M36.00,50.00a14.00,14.00 0 1,0 28.00,0a14.00,14.00 0 1,0 -28.00,0Z" android:fillColor="#A68B4B"/>
+    <path android:pathData="M41.00,50.00a9.00,9.00 0 1,0 18.00,0a9.00,9.00 0 1,0 -18.00,0Z" android:fillColor="#5E4E1E"/>
+    <path android:pathData="M46,50 L40,8 L60,8 L54,50 Z" android:fillColor="#C9A85A"/>
+    <path android:pathData="M42.00,9.00a8.00,8.00 0 1,0 16.00,0a8.00,8.00 0 1,0 -16.00,0Z" android:fillColor="#E2C982"/>
+    <path android:pathData="M45.00,7.00a3.00,3.00 0 1,0 6.00,0a3.00,3.00 0 1,0 -6.00,0Z" android:fillColor="#FFFFFF" android:fillAlpha="0.6"/>
+    <path android:pathData="M13.00,50.00a3.00,3.00 0 1,0 6.00,0a3.00,3.00 0 1,0 -6.00,0Z" android:fillColor="#B87333"/>
+    <path android:pathData="M81.00,50.00a3.00,3.00 0 1,0 6.00,0a3.00,3.00 0 1,0 -6.00,0Z" android:fillColor="#B87333"/>
+</vector>

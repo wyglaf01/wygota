@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark green CRT glass with a phosphor bloom in the middle and a black bezel lip. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><corners android:radius="18dp"/><solid android:color="@color/radio_crt_black"/><stroke android:width="3dp" android:color="#000000"/></shape></item>
+    <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+        <shape><corners android:radius="16dp"/><gradient android:type="radial" android:gradientRadius="240dp" android:startColor="@color/radio_crt_center" android:centerColor="@color/radio_crt" android:endColor="@color/radio_crt_black"/></shape></item>
+    <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+        <shape><corners android:radius="16dp"/><stroke android:width="2dp" android:color="@color/radio_phosphor_haze"/></shape></item>
+</layer-list>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tuning dial: brass bezel ring around a glowing green face. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="oval"><solid android:color="@color/radio_brass_dark"/></shape></item>
+    <item android:left="3dp" android:top="3dp" android:right="3dp" android:bottom="3dp">
+        <shape android:shape="oval"><gradient android:angle="315" android:startColor="@color/radio_brass_highlight" android:centerColor="@color/radio_brass_aged" android:endColor="@color/radio_brass_shadow"/></shape></item>
+    <item android:left="13dp" android:top="13dp" android:right="13dp" android:bottom="13dp">
+        <shape android:shape="oval"><solid android:color="#000000"/></shape></item>
+    <item android:left="15dp" android:top="15dp" android:right="15dp" android:bottom="15dp">
+        <shape android:shape="oval"><gradient android:type="radial" android:gradientRadius="50%p" android:startColor="#1E6B12" android:centerColor="#0C3A0A" android:endColor="#031203"/></shape></item>
+    <item android:left="15dp" android:top="15dp" android:right="15dp" android:bottom="15dp">
+        <shape android:shape="oval"><stroke android:width="3dp" android:color="@color/radio_phosphor_glow"/></shape></item>
+</layer-list>

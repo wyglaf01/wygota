@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foreground of the dial: a bright phosphor ring while it has D-pad focus. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true"><shape android:shape="oval"><stroke android:width="5dp" android:color="@color/radio_phosphor"/><solid android:color="#1539FF14"/></shape></item>
+    <item android:state_pressed="true"><shape android:shape="oval"><solid android:color="#3339FF14"/></shape></item>
+    <item android:drawable="@android:color/transparent"/>
+</selector>

@@ -321,7 +321,7 @@ final class Menus {
     }
 
     /** Settings > HDHomeRun antenna TV once a tuner is added: pick a tuner, or add another. */
-    private static void tunerList(MainActivity a) {
+    static void tunerList(MainActivity a) {
         java.util.List<JSONObject> tuners = hdhrTuners(a);
         String[] names = new String[tuners.size() + 1];
         for (int i = 0; i < tuners.size(); i++) names[i] = Antenna.nameOf(tuners.get(i)) + (a.library.isOn(tuners.get(i)) ? "" : "  (off)") + "  •  " + describe(tuners.get(i));
@@ -427,7 +427,7 @@ final class Menus {
     }
 
     /** Saved HDHomeRun tuners (Tablos have their own settings row). */
-    private static java.util.List<JSONObject> hdhrTuners(MainActivity a) {
+    static java.util.List<JSONObject> hdhrTuners(MainActivity a) {
         java.util.List<JSONObject> out = new java.util.ArrayList<>();
         for (JSONObject t : Antenna.allTuners(a)) if (!Library.isTablo(t)) out.add(t);
         return out;
@@ -610,6 +610,7 @@ final class Menus {
             row(a, list, groupIcon(GROUP_PLAYER) + "  " + groupTitle(GROUP_PLAYER), "built-in or external player, live stream format, buffer, video decoder, subtitles, watched series, play next", () -> settingsGroup(a, GROUP_PLAYER));
             row(a, list, groupIcon(GROUP_APPEARANCE) + "  " + groupTitle(GROUP_APPEARANCE), "theme, glass effect, app mode, main screen, start-up screen, side menu order, Exit button, guide rows, channel order, live preview, movie and series info, IMDb ratings", () -> settingsGroup(a, GROUP_APPEARANCE));
             row(a, list, groupIcon(GROUP_BACKUP) + "  " + groupTitle(GROUP_BACKUP), (Brand.STORE ? "back up, restore  •  " : "back up, restore, check for updates  •  ") + Brand.NAME + " " + Updater.installedName(a), () -> settingsGroup(a, GROUP_BACKUP));
+            row(a, list, "📻  Radio console", "the steampunk radio front panel: channel scan, location, text size, guide rows, save", () -> RadioSetup.show(a));
         } else if (g.equals(GROUP_PLAYLISTS)) {
             if (!Brand.OTA) row(a, list, "Manage playlists", Manage.playlistSummary(a) + "  •  press OK to add, edit, refresh, delete or turn playlists on and off", () -> { playlistsFromSettings = true; playlists(a); });
             final int onOffRow = list.getChildCount();
@@ -1205,6 +1206,11 @@ final class Menus {
                 .setMessage(Brand.NAME + " has no account, ads or tracking, and keeps your tuners, channels and settings on this device.\n\nRead the full policy on a phone or computer at:\n" + Brand.PRIVACY_URL)
                 .setPositiveButton("OK", null).show();
         }
+    }
+
+    /** About, as in Settings › Manage app › About (used by the radio console's Info knob). */
+    static void about(MainActivity a) {
+        aboutDialog(a, Brand.NAME + " " + Updater.installedName(a) + (Brand.OTA ? "  •  antenna TV from HDHomeRun" : " for Android TV"));
     }
 
     /** About: the version, and Wyglaf (who makes WygTV) with his avatar. */

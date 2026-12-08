@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brass speaker-grille mesh inside the copper frame, around the CRT. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="#3A2E12"/></shape></item>
+    <item android:drawable="@drawable/radio_mesh_grille"/>
+    <item><shape><gradient android:type="radial" android:gradientRadius="260dp" android:startColor="#00000000" android:endColor="#99000000"/></shape></item>
+</layer-list>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cream-faced round meter (VU / ECPN) with a brass rim -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp" android:height="100dp"
+    android:viewportWidth="100" android:viewportHeight="100">
+    <path android:pathData="M2.00,50.00a48.00,48.00 0 1,0 96.00,0a48.00,48.00 0 1,0 -96.00,0Z" android:fillColor="#5E4E1E"/>
+    <path android:pathData="M5.00,50.00a45.00,45.00 0 1,0 90.00,0a45.00,45.00 0 1,0 -90.00,0Z" android:fillColor="#B5A642"/>
+    <path android:pathData="M10.00,50.00a40.00,40.00 0 1,0 80.00,0a40.00,40.00 0 1,0 -80.00,0Z" android:fillColor="#EFE4C8"/>
+    <path android:pathData="M50,50 m-30,0 a30,30 0 0,1 60,0" android:strokeColor="#2B1A10" android:strokeWidth="1.4"/>
+    <path android:pathData="M28.00,50.00 L19.00,50.00" android:strokeColor="#2B1A10" android:strokeWidth="1.4"/>
+    <path android:pathData="M26.22,42.27 L20.52,40.42" android:strokeColor="#2B1A10" android:strokeWidth="0.8"/>
+    <path android:pathData="M29.77,35.31 L24.92,31.78" android:strokeColor="#2B1A10" android:strokeWidth="0.8"/>
+    <path android:pathData="M35.31,29.77 L31.78,24.92" android:strokeColor="#2B1A10" android:strokeWidth="0.8"/>
+    <path android:pathData="M42.27,26.22 L40.42,20.52" android:strokeColor="#2B1A10" android:strokeWidth="0.8"/>
+    <path android:pathData="M50.00,28.00 L50.00,19.00" android:strokeColor="#2B1A10" android:strokeWidth="1.4"/>
+    <path android:pathData="M57.73,26.22 L59.58,20.52" android:strokeColor="#2B1A10" android:strokeWidth="0.8"/>
+    <path android:pathData="M64.69,29.77 L68.22,24.92" android:strokeColor="#2B1A10" android:strokeWidth="0.8"/>
+    <path android:pathData="M70.23,35.31 L75.08,31.78" android:strokeColor="#A12A12" android:strokeWidth="0.8"/>
+    <path android:pathData="M73.78,42.27 L79.48,40.42" android:strokeColor="#A12A12" android:strokeWidth="0.8"/>
+    <path android:pathData="M72.00,50.00 L81.00,50.00" android:strokeColor="#A12A12" android:strokeWidth="1.4"/>
+    <path android:pathData="M10.00,50.00a40.00,40.00 0 1,0 80.00,0a40.00,40.00 0 1,0 -80.00,0Z" android:strokeColor="#7C6A2E" android:strokeWidth="1"/>
+    <path android:pathData="M18,30 Q30,14 50,12" android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeAlpha="0.5" android:strokeLineCap="round"/>
+</vector>

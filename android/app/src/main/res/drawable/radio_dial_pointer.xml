@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tuning dial pointer; RadioSetup rotates it to the focused menu item -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp" android:height="200dp"
+    android:viewportWidth="200" android:viewportHeight="200">
+    <path android:pathData="M97,100 L100,10 L103,100 Z" android:fillColor="#39FF14"/>
+    <path android:pathData="M99,96 L100,18 L101,96 Z" android:fillColor="#E8FFE0"/>
+    <path android:pathData="M96,100 L104,100 L102,128 L98,128 Z" android:fillColor="#7C6A2E"/>
+</vector>

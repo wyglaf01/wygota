@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glow behind a knob, lit (via duplicateParentState) when its control is focused. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true"><shape android:shape="oval"><gradient android:type="radial" android:gradientRadius="50%p" android:startColor="#CC39FF14" android:centerColor="#4439FF14" android:endColor="#0039FF14"/></shape></item>
+    <item><shape android:shape="oval"><gradient android:type="radial" android:gradientRadius="50%p" android:startColor="#66000000" android:endColor="#00000000"/></shape></item>
+</selector>

@@ -1,4 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#0A1628</color>
+    <!-- Steampunk radio console palette (RadioSetup / activity_setup_radio.xml). -->
+    <!-- Dark walnut -->
+    <color name="radio_walnut_deep">#1A0E07</color>
+    <color name="radio_walnut_dark">#2B1A10</color>
+    <color name="radio_walnut">#3E2617</color>
+    <color name="radio_walnut_mid">#5A3A22</color>
+    <color name="radio_walnut_light">#7A5133</color>
+    <!-- Aged brass -->
+    <color name="radio_brass_dark">#5E4E1E</color>
+    <color name="radio_brass_shadow">#7C6A2E</color>
+    <color name="radio_brass_aged">#A68B4B</color>
+    <color name="radio_brass">#B5A642</color>
+    <color name="radio_brass_light">#D9C27A</color>
+    <color name="radio_brass_highlight">#F2DDA0</color>
+    <!-- Hammered copper -->
+    <color name="radio_copper_dark">#7A4A22</color>
+    <color name="radio_copper">#B87333</color>
+    <color name="radio_copper_light">#D89A5E</color>
+    <!-- Phosphor green glow -->
+    <color name="radio_phosphor">#39FF14</color>
+    <color name="radio_phosphor_soft">#B6FF9E</color>
+    <color name="radio_phosphor_dim">#1F8F0A</color>
+    <color name="radio_phosphor_glow">#8839FF14</color>
+    <color name="radio_phosphor_haze">#3339FF14</color>
+    <color name="radio_crt_black">#020A02</color>
+    <color name="radio_crt">#06200A</color>
+    <color name="radio_crt_center">#0C3A12</color>
+    <!-- Gauge faces -->
+    <color name="radio_cream">#EFE4C8</color>
+    <color name="radio_engrave">#E9D59A</color>
 </resources>
