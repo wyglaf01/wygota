@@ -38,6 +38,7 @@ jobs:
         run: |
           KEYSTORE="$RUNNER_TEMP/wygota.p12"
           PASS="${WYGTV_KEY_PASSWORD:-wygota-signing-key}"
+          rm -f "$KEYSTORE"
           if [ -n "$WYGTV_KEYSTORE_B64" ]; then
             echo "Input length: $(echo -n "$WYGTV_KEYSTORE_B64" | wc -c)"
             echo "$WYGTV_KEYSTORE_B64" | tr -d '[:space:]' | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$KEYSTORE" || true
@@ -47,10 +48,12 @@ jobs:
               echo "Keystore decoded ($(wc -c < "$KEYSTORE") bytes)"
             else
               echo "Decode failed; creating new keystore"
+              rm -f "$KEYSTORE"
             fi
           fi
           if [ ! -s "$KEYSTORE" ]; then
             echo "No keystore secret or decode failed; generating temporary keystore for this build"
+            rm -f "$KEYSTORE"
             keytool -genkeypair -v -keystore "$KEYSTORE" -storetype PKCS12 \
               -alias wygtv -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "$PASS" -keypass "$PASS" \
