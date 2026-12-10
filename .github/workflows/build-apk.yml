@@ -31,36 +31,29 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Decode or create signing keystore
+      - name: Decode signing keystore
         env:
           WYGTV_KEYSTORE_B64: ${{ secrets.WYGTV_KEYSTORE }}
           WYGTV_KEY_PASSWORD: ${{ secrets.WYGTV_KEY_PASSWORD }}
         run: |
+          # Use the secret keystore only when it decodes to a real PKCS12 file.
+          # Otherwise leave WYGTV_KEYSTORE unset so Gradle signs with the
+          # committed android/app/wygota.p12. Never generate a throwaway key:
+          # a new certificate makes Android refuse the update on the TV.
           KEYSTORE="$RUNNER_TEMP/wygota.p12"
           PASS="${WYGTV_KEY_PASSWORD:-wygota-signing-key}"
           rm -f "$KEYSTORE"
           if [ -n "$WYGTV_KEYSTORE_B64" ]; then
             echo "Input length: $(echo -n "$WYGTV_KEYSTORE_B64" | wc -c)"
             echo "$WYGTV_KEYSTORE_B64" | tr -d '[:space:]' | tr -cd 'A-Za-z0-9+/=' | base64 -d > "$KEYSTORE" || true
-            if [ -s "$KEYSTORE" ]; then
-              echo "WYGTV_KEYSTORE=$KEYSTORE" >> $GITHUB_ENV
-              echo "WYGTV_KEY_PASSWORD=$PASS" >> $GITHUB_ENV
-              echo "Keystore decoded ($(wc -c < "$KEYSTORE") bytes)"
-            else
-              echo "Decode failed; creating new keystore"
-              rm -f "$KEYSTORE"
-            fi
           fi
-          if [ ! -s "$KEYSTORE" ]; then
-            echo "No keystore secret or decode failed; generating temporary keystore for this build"
-            rm -f "$KEYSTORE"
-            keytool -genkeypair -v -keystore "$KEYSTORE" -storetype PKCS12 \
-              -alias wygtv -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$PASS" -keypass "$PASS" \
-              -dname "CN=WygOTA, OU=Wyglaf, O=Wyglaf, L=Houston, ST=Texas, C=US"
+          if [ -s "$KEYSTORE" ] && keytool -list -keystore "$KEYSTORE" -storetype PKCS12 -storepass "$PASS" >/dev/null 2>&1; then
             echo "WYGTV_KEYSTORE=$KEYSTORE" >> $GITHUB_ENV
             echo "WYGTV_KEY_PASSWORD=$PASS" >> $GITHUB_ENV
-            echo "Generated keystore ($(wc -c < "$KEYSTORE") bytes)"
+            echo "Keystore decoded ($(wc -c < "$KEYSTORE") bytes)"
+          else
+            rm -f "$KEYSTORE"
+            echo "Secret keystore missing or unreadable; signing with committed android/app/wygota.p12"
           fi
 
       - name: Create Gradle wrapper
