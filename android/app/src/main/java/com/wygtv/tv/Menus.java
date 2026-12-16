@@ -125,6 +125,10 @@ final class Menus {
             s.append("  •  ").append(hostOf(p.optString("url")));
             int t = p.optInt("tuners", 0);
             if (t > 0) s.append("  •  ").append(t).append(t == 1 ? " tuner" : " tuners");
+            String fw = p.optString("firmware_version");
+            String up = p.optString("upgrade_available").trim();
+            if (!up.isEmpty()) s.append("  •  firmware update ").append(up).append(" available");
+            else if (!fw.isEmpty()) s.append("  •  firmware ").append(fw);
         } else if (Library.M3U.equals(p.optString("type"))) {
             s.append("M3U playlist");
             int n = p.optInt("count", -1);
@@ -332,9 +336,15 @@ final class Menus {
     }
 
     private static void tunerActions(MainActivity a, JSONObject t) {
-        new Dialogs.Builder(a).setTitle(Antenna.nameOf(t)).setItems(new String[]{"Edit name or address", "Refresh channels (after a channel scan)", "Remove"}, (d, w) -> {
+        final boolean upgrade = Hdhr.playlistHasUpgrade(t);
+        String[] items = upgrade
+                ? new String[]{"Edit name or address", "Refresh channels (after a channel scan)", "Install tuner firmware update…", "Check tuner firmware", "Remove"}
+                : new String[]{"Edit name or address", "Refresh channels (after a channel scan)", "Check tuner firmware", "Remove"};
+        new Dialogs.Builder(a).setTitle(Antenna.nameOf(t)).setItems(items, (d, w) -> {
             if (w == 0) { if (Library.isTablo(t)) tabloForm(a, t); else hdhrForm(a, t); }
             else if (w == 1) refresh(a, t);
+            else if (upgrade && w == 2) offerFirmwareUpdate(a, t, false);
+            else if ((upgrade && w == 3) || (!upgrade && w == 2)) checkTunerFirmware(a, t);
             else new Dialogs.Builder(a).setTitle("Remove “" + Antenna.nameOf(t) + "”?")
                         .setMessage(Antenna.nameOf(t) + " disappears from Live TV. Its favorites stay saved, so they come back if you add the same tuner again.")
                         .setPositiveButton("Remove", (d2, w2) -> {
@@ -343,6 +353,72 @@ final class Menus {
                             if (a.library.isEmpty()) setup(a); else backToTuners(a);
                         }).setNegativeButton("Cancel", null).show();
         }).show();
+    }
+
+    /**
+     * Re-reads discover.json for a saved tuner, stores FirmwareVersion / UpgradeAvailable, and tells the
+     * person whether SiliconDust offers a newer firmware.
+     */
+    private static void checkTunerFirmware(MainActivity a, JSONObject t) {
+        String base = Hdhr.baseOfLineup(t.optString("url"));
+        if (base.isEmpty()) { alert(a, "This tuner has no address to check."); return; }
+        a.status.setText("Checking tuner firmware…");
+        Toast.makeText(a, "Checking tuner firmware…", Toast.LENGTH_SHORT).show();
+        final int gen = a.screenGeneration;
+        new Thread(() -> {
+            Hdhr.Device dev = null;
+            String problem = null;
+            try { dev = Hdhr.describe(base); } catch (Exception e) {
+                problem = "Couldn't reach the tuner at " + hostAndPort(base) + ". Check that it's powered on.";
+            }
+            final Hdhr.Device device = dev;
+            final String error = problem;
+            a.runOnUiThread(() -> {
+                if (a.isFinishing() || a.isDestroyed() || gen != a.screenGeneration) return;
+                a.status.setText("");
+                if (error != null) { alert(a, error); return; }
+                try { Hdhr.applyFirmware(t, device); } catch (JSONException ignored) { }
+                a.library.put(t);
+                if (device.hasUpgrade()) offerFirmwareUpdate(a, t, true);
+                else {
+                    String ver = device.firmwareVersion.isEmpty() ? "unknown" : device.firmwareVersion;
+                    alert(a, Antenna.nameOf(t) + " firmware " + ver + " is current. SiliconDust isn't offering an update right now.");
+                }
+            });
+        }).start();
+    }
+
+    /**
+     * Explains how to install the SiliconDust firmware (on the tuner's own web page). {@code afterCheck}
+     * means we just re-read discover.json; otherwise we use the saved upgrade_available field.
+     */
+    private static void offerFirmwareUpdate(MainActivity a, JSONObject t, boolean afterCheck) {
+        String base = Hdhr.baseOfLineup(t.optString("url"));
+        String host = hostAndPort(base);
+        String current = t.optString("firmware_version");
+        String next = t.optString("upgrade_available").trim();
+        StringBuilder msg = new StringBuilder();
+        if (!current.isEmpty() && !next.isEmpty()) msg.append("This tuner is on firmware ").append(current).append(". SiliconDust offers ").append(next).append(".\n\n");
+        else if (!next.isEmpty()) msg.append("SiliconDust offers firmware ").append(next).append(" for this tuner.\n\n");
+        else msg.append("A firmware update is available for this tuner.\n\n");
+        msg.append("WygOTA can't flash the tuner itself. On a phone or computer on the same network, open ")
+                .append(host.isEmpty() ? "the tuner's address" : "http://" + host)
+                .append(" and press the Update button on the HDHomeRun page. The tuner reboots when it's done.");
+        Dialogs.Builder b = new Dialogs.Builder(a).setTitle("Tuner firmware update")
+                .setMessage(msg.toString())
+                .setPositiveButton("Open tuner page", (d, w) -> openTunerWebPage(a, base))
+                .setNegativeButton(afterCheck ? "OK" : "Later", null);
+        b.show();
+    }
+
+    /** Opens the HDHomeRun web UI in a browser when the device has one (phone/tablet); otherwise shows the link. */
+    private static void openTunerWebPage(MainActivity a, String base) {
+        if (base == null || base.isEmpty()) { alert(a, "No tuner address to open."); return; }
+        try {
+            a.startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(base)));
+        } catch (Exception noBrowser) {
+            alert(a, "No browser on this device. On a phone or computer on the same Wi‑Fi, open:\n" + base);
+        }
     }
 
     /** "http://192.168.1.50:80" → "192.168.1.50", "http://x:5004" → "x:5004". */
@@ -416,12 +492,15 @@ final class Menus {
                     p.put("title", name.isEmpty() ? Antenna.DEFAULT_NAME : name)
                             .put("url", device.lineupUrl).put("epg", epg).put("count", loaded.channels.size())
                             .put("hdhr", true).put("device_id", device.id).put("model", device.model).put("tuners", device.tuners);
+                    Hdhr.applyFirmware(p, device);
                 } catch (JSONException ignored) { }
                 boolean first = a.library.isEmpty();
                 a.library.put(p);
                 if (first || p.optString("id").equals(a.library.activeId())) a.switchPlaylist(p);
                 Toast.makeText(a, loaded.channels.size() + " antenna channels added. Find them in Live TV under " + p.optString("title") + ".", Toast.LENGTH_LONG).show();
                 if (first) a.firstScreen(); else backToTuners(a);
+                // After the home/tuner screen is up, offer the SiliconDust firmware update when discover.json reported one.
+                if (device.hasUpgrade()) offerFirmwareUpdate(a, p, true);
             });
         }).start();
     }
