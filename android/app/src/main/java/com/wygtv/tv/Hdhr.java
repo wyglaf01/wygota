@@ -50,7 +50,27 @@ final class Hdhr {
     /** One tuner, from discovery and its discover.json. */
     static final class Device {
         String id = "", name = "", model = "", base = "", lineupUrl = "", auth = "";
+        /** From discover.json FirmwareVersion (e.g. "20260326"); empty when the tuner omits it. */
+        String firmwareVersion = "";
+        /**
+         * From discover.json UpgradeAvailable when SiliconDust offers newer firmware (often the new
+         * version string). Empty when the tuner is current or the field is absent.
+         */
+        String upgradeAvailable = "";
         int tuners;
+
+        /** True when SiliconDust reports a firmware upgrade on this tuner. */
+        boolean hasUpgrade() { return upgradeAvailable != null && !upgradeAvailable.trim().isEmpty(); }
+
+        /** Short firmware line for lists: "firmware 20260326" or "firmware update 20261201 available". */
+        String firmwareLine() {
+            if (hasUpgrade()) {
+                String next = upgradeAvailable.trim();
+                if (firmwareVersion.isEmpty()) return "firmware update " + next + " available";
+                return "firmware " + firmwareVersion + "  →  " + next + " available";
+            }
+            return firmwareVersion.isEmpty() ? "" : "firmware " + firmwareVersion;
+        }
 
         /** "HDHomeRun FLEX 4K  •  192.168.1.50  •  4 tuners" */
         String summary() {
@@ -58,6 +78,8 @@ final class Hdhr {
             String host = hostOf(base);
             if (!host.isEmpty()) s.append("  •  ").append(host);
             if (tuners > 0) s.append("  •  ").append(tuners).append(tuners == 1 ? " tuner" : " tuners");
+            String fw = firmwareLine();
+            if (!fw.isEmpty()) s.append("  •  ").append(fw);
             if (!id.isEmpty()) s.append("  •  ID ").append(id);
             return s.toString();
         }
@@ -214,6 +236,9 @@ final class Hdhr {
         d.name = o.optString("FriendlyName");
         d.model = o.optString("ModelNumber");
         d.auth = o.optString("DeviceAuth");
+        d.firmwareVersion = o.optString("FirmwareVersion");
+        // Present only when SiliconDust offers a newer build; value is often the new version date.
+        d.upgradeAvailable = o.has("UpgradeAvailable") ? o.optString("UpgradeAvailable") : "";
         d.tuners = o.optInt("TunerCount", 0);
         d.base = o.optString("BaseURL", base).replaceAll("/+$", "");
         if (d.base.isEmpty()) d.base = base;
@@ -224,6 +249,18 @@ final class Hdhr {
             d.lineupUrl = d.base + "/lineup.json";
         }
         return d;
+    }
+
+    /** Writes firmware fields from a live {@link Device} onto a saved tuner playlist JSON. */
+    static void applyFirmware(JSONObject p, Device d) throws Exception {
+        if (p == null || d == null) return;
+        p.put("firmware_version", d.firmwareVersion == null ? "" : d.firmwareVersion);
+        p.put("upgrade_available", d.hasUpgrade() ? d.upgradeAvailable.trim() : "");
+    }
+
+    /** True when a saved tuner playlist still has a pending SiliconDust firmware offer. */
+    static boolean playlistHasUpgrade(JSONObject p) {
+        return p != null && !p.optString("upgrade_available").trim().isEmpty();
     }
 
     /**
